@@ -1,6 +1,6 @@
 {
   "name": "@inexture/installer",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "CLI to bootstrap frontend projects from starter repos.",
   "type": "module",
   "bin": {
