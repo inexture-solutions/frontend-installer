@@ -3,18 +3,50 @@ import path from "node:path";
 import fs from "node:fs";
 import chalk from "chalk";
 
-const { Select, Input } = enquirer;
+const { Select, Input, Confirm } = enquirer;
 
-export async function askFramework() {
+export async function askPackageManager(choices) {
   const prompt = new Select({
-    name: "framework",
-    message: chalk.white("Choose a framework:"),
-    choices: ["React"]
+    name: "packageManager",
+    message: chalk.white("Choose a package manager:"),
+    choices: choices.map((c) => c.label)
   });
 
-  const framework = await prompt.run();
-  console.log(chalk.green(`✔ Framework selected: ${framework}`));
-  return framework;
+  const selectedLabel = await prompt.run();
+  const selected = choices.find((c) => c.label === selectedLabel);
+
+  console.log(chalk.green(`✔ Package manager: ${selected.id}`));
+  return selected.id;
+}
+
+export async function askInstallBun() {
+  const prompt = new Confirm({
+    name: "installBun",
+    message: chalk.white("Bun is not installed. Install Bun now?"),
+    initial: true
+  });
+
+  return await prompt.run();
+}
+
+export async function askInstallDependencies() {
+  const prompt = new Confirm({
+    name: "installDeps",
+    message: chalk.white("Install dependencies now?"),
+    initial: true
+  });
+
+  return await prompt.run();
+}
+
+export async function askInitGit() {
+  const prompt = new Confirm({
+    name: "initGit",
+    message: chalk.white("Initialize a new git repository (git init)?"),
+    initial: true
+  });
+
+  return await prompt.run();
 }
 
 export async function askVariant(framework, variants) {
